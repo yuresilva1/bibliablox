@@ -1,0 +1,148 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #14365e;
+  color: #fff;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.rd-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #2b8fd6;
+  box-shadow: 0 3px 0 #0d4f86;
+}
+
+.rd-back {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #0d4f86;
+}
+
+.rd-title {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rd-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.rd-page {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc(100dvh - 230px);
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  background: #fff;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.rd-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.rd-zone-prev { left: 0; }
+.rd-zone-next { right: 0; }
+
+.rd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  background: #0d4f86;
+  box-shadow: 0 -3px 0 #0a3b66;
+}
+
+.rd-btn {
+  flex: 1;
+  min-height: 56px;
+  border: 0;
+  border-radius: 14px;
+  background: #3a6fd8;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #234a91;
+}
+
+.rd-btn-main {
+  background: #00b050;
+  box-shadow: 0 4px 0 #007a36;
+}
+
+.rd-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rd-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #234a91;
+}
+
+.rd-count {
+  min-width: 64px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.rd-foot {
+  display: flex;
+  justify-content: center;
+  padding: 12px 12px 18px;
+}
+
+.rd-dl {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #2b8fd6;
+}
+
+@media (min-width: 700px) {
+  .rd-page { max-height: calc(100dvh - 210px); }
+  .rd-bar { max-width: 640px; margin: 0 auto; border-radius: 16px 16px 0 0; }
+}
