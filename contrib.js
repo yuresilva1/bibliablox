@@ -18,13 +18,13 @@
       <div id="contrib-pay" class="contrib-pay">
         <p class="contrib-pay-title">Contribuye por SPEI:</p>
         <div class="clabe-row">
-          <code id="contrib-clabe">${CLABE}</code>
+          <code id="contrib-clabe">734180015558394779</code>
           <button id="contrib-copy" class="contrib-btn contrib-copy">📋 Copiar</button>
         </div>
         <ul class="contrib-data">
           <li><strong>Banco:</strong> STP (Sistema de Transferencias y Pagos)</li>
-          <li><strong>Beneficiario:</strong> Zypher Servicios</li>
-          <li><strong>Persona:</strong> Yure Navais Silva</li>
+          <li><strong>Beneficiario:</strong>FINCO PAY</li>
+          <li><strong>Persona:</strong>XPag Global</li>
         </ul>
       </div>
       <div id="contrib-choice" class="contrib-actions">
