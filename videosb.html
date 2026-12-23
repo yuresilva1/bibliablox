@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b8fd6">
+  <meta name="description" content="Bíblia Blox: historias de la Biblia en video para niños, gratis.">
+  <title>Bíblia Blox · Historias para niños</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo">📖 <span>Bíblia</span> <span class="blox">Blox</span></div>
+    <p class="tagline">¡Elige una historia y mira el video!</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button id="tab-stories" class="tab is-active" role="tab" aria-selected="true" aria-controls="stories-section">📖 Historias</button>
+    <button id="tab-characters" class="tab" role="tab" aria-selected="false" aria-controls="characters-section">🧑 Personajes</button>
+    <a class="tab tab-link" href="/leer">📚 Leer</a>
+  </nav>
+
+  <main>
+    <section id="stories-section" class="grid-section" aria-label="Historias">
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="🔎 Busca una historia" autocomplete="off" aria-label="Buscar historia">
+      </div>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>No encontré esa historia. ¡Prueba otra palabra!</p>
+    </section>
+
+    <section id="characters-section" class="grid-section" aria-label="Personajes" hidden>
+      <p class="intro-text">Conoce a los personajes de la Biblia y cómo Dios los usó.</p>
+      <div id="char-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="char" class="player" hidden role="dialog" aria-modal="true" aria-label="Personaje">
+    <div class="player-bar">
+      <button id="char-close" class="btn-round" aria-label="Volver a los personajes">✕</button>
+      <h2 id="c-title"></h2>
+    </div>
+    <div class="char-body">
+      <p id="c-class" class="char-class"></p>
+      <div class="stage">
+        <video id="c-video" controls playsinline webkit-playsinline preload="metadata"></video>
+      </div>
+      <section class="char-section">
+        <h3>🧭 Quién fue</h3>
+        <p id="c-who"></p>
+      </section>
+      <section class="char-section">
+        <h3>⭐ Lo que hizo</h3>
+        <ul id="c-deeds"></ul>
+      </section>
+      <section class="char-section">
+        <h3>📖 Versículos</h3>
+        <div id="c-verses"></div>
+      </section>
+      <section class="char-section">
+        <h3>💡 Lección</h3>
+        <p id="c-lesson"></p>
+      </section>
+    </div>
+  </div>
+
+  <div id="player" class="player" hidden role="dialog" aria-modal="true" aria-label="Reproductor">
+    <div class="player-bar">
+      <button id="close" class="btn-round" aria-label="Volver a las historias">✕</button>
+      <h2 id="p-title"></h2>
+      <span id="p-count" class="count"></span>
+    </div>
+
+    <div class="stage" id="stage">
+      <video id="video" playsinline webkit-playsinline preload="metadata"></video>
+      <button id="big-play" class="big-play" aria-label="Reproducir">▶</button>
+    </div>
+
+    <div class="controls">
+      <button id="prev" class="btn-nav" aria-label="Historia anterior">⏮ Anterior</button>
+      <button id="toggle" class="btn-main" aria-label="Reproducir o pausar">▶</button>
+      <button id="next" class="btn-nav" aria-label="Siguiente historia">Siguiente ⏭</button>
+    </div>
+    <label class="autonext">
+      <input id="autonext" type="checkbox" checked>
+      Ver la siguiente historia sola
+    </label>
+  </div>
+
+  <script src="stories.js"></script>
+  <script src="app.js"></script>
+  <script src="contrib.js"></script>
+  <script src="online.js"></script>
+</body>
+</html>
