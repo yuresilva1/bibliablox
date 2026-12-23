@@ -1,6 +1,12 @@
 (function () {
   const DELAY_MS = 30000;
   const CLABE = "734180015558394779";
+  const STORAGE_KEY = "contrib-popup-visto";
+
+  // Se já apareceu antes neste navegador, não faz nada
+  try {
+    if (localStorage.getItem(STORAGE_KEY)) return;
+  } catch (_) {}
 
   const box = document.createElement("div");
   box.id = "contrib";
@@ -34,29 +40,19 @@
   document.body.appendChild(box);
 
   const copyBtn = document.getElementById("contrib-copy");
-  let timer = null;
-  let dismissed = false;
-
-  function schedule() {
-    if (dismissed) return;
-    clearTimeout(timer);
-    timer = setTimeout(show, DELAY_MS);
-  }
 
   function show() {
     box.hidden = false;
+    try {
+      localStorage.setItem(STORAGE_KEY, "1");
+    } catch (_) {}
   }
 
   function close() {
     box.hidden = true;
-    schedule();
   }
 
-  document.getElementById("contrib-yes").addEventListener("click", () => {
-    dismissed = true;
-    clearTimeout(timer);
-    box.hidden = true;
-  });
+  document.getElementById("contrib-yes").addEventListener("click", close);
   document.getElementById("contrib-x").addEventListener("click", close);
   box.addEventListener("click", (e) => {
     if (e.target === box) close();
@@ -79,5 +75,5 @@
     setTimeout(() => (copyBtn.textContent = "📋 Copiar"), 2000);
   });
 
-  schedule();
+  setTimeout(show, DELAY_MS);
 })();
